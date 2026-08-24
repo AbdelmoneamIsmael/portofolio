@@ -15,28 +15,34 @@ class SelectedIMageView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20.r),
-        // boxShadow: [
-        //   BoxShadow(
-        //     color: Theme.of(context).primaryColor.withOpacity(0.2),
-        //     blurRadius: 20,
-        //     spreadRadius: 5,
-        //   ),
-        // ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20.r),
-        child:
-            Image.asset(
-                  project.screenShots![selectedIndex],
-                  fit: BoxFit.scaleDown,
-                )
-                .animate(key: ValueKey(selectedIndex))
-                .fadeIn(duration: const Duration(milliseconds: 500))
-                .scale(begin: const Offset(1.1, 1.1), end: const Offset(1, 1)),
-      ),
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cacheW =
+            (constraints.maxWidth * dpr).round().clamp(200, 1600);
+        final cacheH =
+            (constraints.maxHeight * dpr).round().clamp(200, 1600);
+
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 350),
+            switchInCurve: Curves.easeOut,
+            switchOutCurve: Curves.easeIn,
+            child: Image.asset(
+              project.screenShots![selectedIndex],
+              key: ValueKey(selectedIndex),
+              fit: BoxFit.contain,
+              cacheWidth: cacheW,
+              cacheHeight: cacheH,
+              filterQuality: FilterQuality.medium,
+            )
+                .animate()
+                .fadeIn(duration: const Duration(milliseconds: 280)),
+          ),
+        );
+      },
     );
   }
 }

@@ -38,38 +38,50 @@ class _DEveloperImageState extends State<DEveloperImage>
 
   @override
   Widget build(BuildContext context) {
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    final size = MediaQuery.sizeOf(context);
+    final cacheW = (size.width * 0.6 * dpr).round().clamp(200, 1400);
+    final cacheH = (size.height * 0.7 * dpr).round().clamp(200, 1600);
+
+    final background = Image.asset(
+      Assets.images.developerBkImageDark.path,
+      fit: BoxFit.cover,
+      cacheWidth: cacheW,
+      cacheHeight: cacheH,
+      filterQuality: FilterQuality.medium,
+    )
+        .animate()
+        .fadeIn(duration: const Duration(milliseconds: 800))
+        .scale(begin: const Offset(1.05, 1.05), end: const Offset(1, 1));
+
+    final portrait = Image.asset(
+      Assets.images.developer.path,
+      cacheWidth: cacheW,
+      cacheHeight: cacheH,
+      filterQuality: FilterQuality.medium,
+    )
+        .animate()
+        .fadeIn(
+          delay: const Duration(milliseconds: 400),
+          duration: const Duration(milliseconds: 800),
+        )
+        .slideY(
+          begin: 0.15,
+          end: 0,
+          duration: const Duration(milliseconds: 800),
+        );
+
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(
-          Assets.images.developerBkImageDark.path,
-          fit: BoxFit.cover,
-        )
-            .animate()
-            .fadeIn(duration: const Duration(milliseconds: 800))
-            .scale(begin: const Offset(1.1, 1.1), end: const Offset(1, 1)),
+        background,
         AnimatedBuilder(
           animation: _floatingAnimation,
+          child: portrait,
           builder: (context, child) {
             return Transform.translate(
               offset: Offset(0, _floatingAnimation.value),
-              child: Image.asset(Assets.images.developer.path)
-                  .animate()
-                  .fadeIn(
-                    delay: const Duration(milliseconds: 400),
-                    duration: const Duration(milliseconds: 800),
-                  )
-                  .slideY(
-                    begin: 0.2,
-                    end: 0,
-                    duration: const Duration(milliseconds: 800),
-                  )
-                  .then()
-                  .shimmer(
-                    delay: const Duration(milliseconds: 500),
-                    duration: const Duration(milliseconds: 2000),
-                    color: Colors.white.withOpacity(0.1),
-                  ),
+              child: child,
             );
           },
         ),

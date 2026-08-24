@@ -19,6 +19,10 @@ class DrawerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<MainCubit, MainState>(
+      buildWhen: (previous, current) => current.maybeWhen(
+        activeSectionChanged: (_) => true,
+        orElse: () => false,
+      ),
       builder: (context, state) {
         final cubit = context.read<MainCubit>();
         return Drawer(

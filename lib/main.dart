@@ -10,9 +10,8 @@ import 'portofolio.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await ScreenUtil.ensureScreenSize();
-  await initLocalization(); 
-  initDebugMode();
   await initLocalization();
+  initDebugMode();
   await CacheHelper.init();
   initializeGetIt();
   runApp(

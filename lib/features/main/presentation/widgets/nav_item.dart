@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:portofolio/core/themes/styles/app_text_style.dart';
 
@@ -26,40 +25,43 @@ class _NavItemState extends State<NavItem> {
 
   @override
   Widget build(BuildContext context) {
+    final primary = Theme.of(context).primaryColor;
+
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
+      cursor: SystemMouseCursors.click,
       child: GestureDetector(
         onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-          decoration: BoxDecoration(
-            color: widget.isActive
-                ? Theme.of(context).primaryColor.withOpacity(0.2)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(8.r),
-            border: widget.isActive
-                ? Border.all(
-                    color: Theme.of(context).primaryColor.withOpacity(0.5),
-                    width: 1,
-                  )
-                : null,
+        child: AnimatedScale(
+          scale: _isHovered ? 1.06 : 1.0,
+          duration: const Duration(milliseconds: 180),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+            decoration: BoxDecoration(
+              color: widget.isActive
+                  ? primary.withOpacity(0.2)
+                  : Colors.transparent,
+              borderRadius: BorderRadius.circular(8.r),
+              border: widget.isActive
+                  ? Border.all(
+                      color: primary.withOpacity(0.5),
+                      width: 1,
+                    )
+                  : null,
+            ),
+            child: widget.icon ??
+                Text(
+                  widget.label,
+                  style: AppTextStyles.bold(context).copyWith(
+                    fontSize: 18.sp,
+                    color: widget.isActive
+                        ? primary
+                        : Theme.of(context).textTheme.bodyLarge?.color,
+                  ),
+                ),
           ),
-          child:
-              widget.icon ??
-              Text(
-                    widget.label,
-                    style: AppTextStyles.bold(context).copyWith(
-                      fontSize: 18.sp,
-                      color: widget.isActive
-                          ? Theme.of(context).primaryColor
-                          : Theme.of(context).textTheme.bodyLarge?.color,
-                    ),
-                  )
-                  .animate(target: _isHovered ? 1 : 0)
-                  .scale(begin: const Offset(1, 1), end: const Offset(1.1, 1.1))
-                  .fade(begin: 1, end: 0.8),
         ),
       ),
     );

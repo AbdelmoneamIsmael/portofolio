@@ -12,70 +12,54 @@ class ContactMeSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: 600.w),
-        child: GlassContainer(
-          padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 40.h),
-          borderRadius: BorderRadius.circular(30.r),
-          blur: 15.0,
-          opacity: 0.15,
-          borderWidth: 1.5,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(height: 20.h),
-              AnimatedOnScroll(
-                delay: const Duration(milliseconds: 200),
-                offset: const Offset(0, 30),
-                child: Text(
-                  'Contact',
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.bold(context).copyWith(fontSize: 32.sp),
-                ),
-              ),
-              SizedBox(height: 16.h),
-              AnimatedOnScroll(
-                delay: const Duration(milliseconds: 300),
-                offset: const Offset(0, 30),
-                child: Text(
-                  "Interested in working together? Let's have a conversation.",
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.lablell(context).copyWith(
-                    fontSize: 16.sp,
-                    color: Colors.grey.shade600,
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 40.h),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: 600.w),
+          child: AnimatedOnScroll(
+            delay: const Duration(milliseconds: 100),
+            offset: const Offset(0, 30),
+            child: GlassContainer(
+              padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 36.h),
+              borderRadius: BorderRadius.circular(24.r),
+              enableBlur: false,
+              blur: 0,
+              opacity: 0.14,
+              borderWidth: 1.2,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'Contact',
+                    textAlign: TextAlign.center,
+                    style:
+                        AppTextStyles.bold(context).copyWith(fontSize: 28.sp),
                   ),
-                ),
+                  SizedBox(height: 12.h),
+                  Text(
+                    "Interested in working together? Let's have a conversation.",
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.lablell(context).copyWith(
+                      fontSize: 15.sp,
+                      height: 1.4,
+                      color: Colors.grey.shade500,
+                    ),
+                  ),
+                  SizedBox(height: 32.h),
+                  LabeledTextField(label: 'name'.tr()),
+                  SizedBox(height: 20.h),
+                  LabeledTextField(label: 'email'.tr()),
+                  SizedBox(height: 20.h),
+                  LabeledTextField(label: 'message'.tr(), maxLines: 5),
+                  SizedBox(height: 32.h),
+                  GradientButton(
+                    text: 'send_message'.tr(),
+                    onPressed: () {},
+                  ),
+                ],
               ),
-              SizedBox(height: 40.h),
-              AnimatedOnScroll(
-                delay: const Duration(milliseconds: 400),
-                offset: const Offset(0, 30),
-                child: LabeledTextField(label: 'name'.tr()),
-              ),
-              SizedBox(height: 24.h),
-              AnimatedOnScroll(
-                delay: const Duration(milliseconds: 500),
-                offset: const Offset(0, 30),
-                child: LabeledTextField(label: 'email'.tr()),
-              ),
-              SizedBox(height: 24.h),
-              AnimatedOnScroll(
-                delay: const Duration(milliseconds: 600),
-                offset: const Offset(0, 30),
-                child: LabeledTextField(label: 'message'.tr(), maxLines: 5),
-              ),
-              SizedBox(height: 40.h),
-              AnimatedOnScroll(
-                delay: const Duration(milliseconds: 700),
-                offset: const Offset(0, 30),
-                child: GradientButton(
-                  text: 'send_message'.tr(),
-                  onPressed: () {},
-                ),
-              ),
-              SizedBox(height: 20.h),
-            ],
+            ),
           ),
         ),
       ),

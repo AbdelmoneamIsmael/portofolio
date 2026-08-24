@@ -29,7 +29,7 @@ class _SocialButtonState extends State<SocialButton>
     );
     _scaleAnimation = Tween<double>(
       begin: 1.0,
-      end: 1.15,
+      end: 1.12,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
     _glowAnimation = Tween<double>(
       begin: 0.0,
@@ -45,7 +45,7 @@ class _SocialButtonState extends State<SocialButton>
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
+    final button = MouseRegion(
       onEnter: (_) {
         setState(() => _isHovered = true);
         _controller.forward();
@@ -58,49 +58,55 @@ class _SocialButtonState extends State<SocialButton>
         onTap: widget.onTap,
         child: AnimatedBuilder(
           animation: _controller,
+          child: GlassContainer(
+            padding: EdgeInsets.all(12.w),
+            borderRadius: BorderRadius.circular(12.r),
+            enableBlur: false,
+            blur: 0,
+            opacity: 0.12,
+            borderWidth: 1.0,
+            child: SvgPicture.asset(
+              widget.icon,
+              width: 24.w,
+              height: 24.h,
+              colorFilter: ColorFilter.mode(
+                Theme.of(context).primaryColor,
+                BlendMode.srcIn,
+              ),
+            ),
+          ),
           builder: (context, child) {
             return Transform.scale(
-                  scale: _scaleAnimation.value,
-                  child: Container(
-                    width: 48.w,
-                    height: 48.w,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.r),
-                      boxShadow: _isHovered
-                          ? [
-                              BoxShadow(
-                                color: Theme.of(context).primaryColor
-                                    .withOpacity(0.5 * _glowAnimation.value),
-                                blurRadius: 15 * _glowAnimation.value,
-                                spreadRadius: 2 * _glowAnimation.value,
-                              ),
-                            ]
-                          : null,
-                    ),
-                    child: GlassContainer(
-                      padding: EdgeInsets.all(12.w),
-                      borderRadius: BorderRadius.circular(12.r),
-                      blur: 5.0,
-                      opacity: 0.1,
-                      borderWidth: 1.0,
-                      child: SvgPicture.asset(
-                        widget.icon,
-                        width: 24.w,
-                        height: 24.h,
-                        colorFilter: ColorFilter.mode(
-                          Theme.of(context).primaryColor,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                    ),
-                  ),
-                )
-                .animate()
-                .fadeIn(duration: const Duration(milliseconds: 500))
-                .scale(begin: const Offset(0.8, 0.8), end: const Offset(1, 1));
+              scale: _scaleAnimation.value,
+              alignment: Alignment.center,
+              child: Container(
+                width: 48.w,
+                height: 48.w,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12.r),
+                  boxShadow: _isHovered
+                      ? [
+                          BoxShadow(
+                            color: Theme.of(context)
+                                .primaryColor
+                                .withOpacity(0.45 * _glowAnimation.value),
+                            blurRadius: 14 * _glowAnimation.value,
+                            spreadRadius: 1 * _glowAnimation.value,
+                          ),
+                        ]
+                      : null,
+                ),
+                child: child,
+              ),
+            );
           },
         ),
       ),
     );
+
+    return button
+        .animate()
+        .fadeIn(duration: const Duration(milliseconds: 500))
+        .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1));
   }
 }

@@ -279,8 +279,5 @@ ThemeData darkTheme = ThemeData(
 );
 
 Size getbuttonsice() {
-  print('test utility');
-  print('hight : ${1.h}');
-  print('width : ${1.w}');
   return Size(double.maxFinite, 45.h);
 }
