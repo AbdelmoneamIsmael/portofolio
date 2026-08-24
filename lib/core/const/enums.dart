@@ -8,4 +8,4 @@ enum PaymentMethod { cash, visa, vodafoneCash }
 
 enum SocialLogin { facebook, google }
 
-enum DeviceType { mobile, tablet, web }
+enum ChoosenDeviceType { mobile, tablet, web }

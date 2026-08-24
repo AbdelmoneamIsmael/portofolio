@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart' hide DeviceType;
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:portofolio/core/const/app_const.dart';
 import 'package:portofolio/core/const/enums.dart';
@@ -91,9 +91,9 @@ class _SkilWidgetState extends State<SkilWidget>
                                   widget.title,
                                   style: AppTextStyles.bold(context).copyWith(
                                     fontSize: switch (kDeviceType) {
-                                      DeviceType.mobile => 16.sp,
-                                      DeviceType.tablet => 20.sp,
-                                      DeviceType.web => 20.sp,
+                                      ChoosenDeviceType.mobile => 16.sp,
+                                      ChoosenDeviceType.tablet => 20.sp,
+                                      ChoosenDeviceType.web => 20.sp,
                                     },
                                     color: Theme.of(context).primaryColor,
                                   ),
@@ -107,9 +107,9 @@ class _SkilWidgetState extends State<SkilWidget>
                             textAlign: TextAlign.start,
                             style: AppTextStyles.medium(context).copyWith(
                               fontSize: switch (kDeviceType) {
-                                DeviceType.mobile => 14.sp,
-                                DeviceType.tablet => 16.sp,
-                                DeviceType.web => 16.sp,
+                                ChoosenDeviceType.mobile => 14.sp,
+                                ChoosenDeviceType.tablet => 16.sp,
+                                ChoosenDeviceType.web => 16.sp,
                               },
                               height: 1.3,
                             ),

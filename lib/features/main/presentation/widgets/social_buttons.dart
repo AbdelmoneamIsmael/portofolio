@@ -27,12 +27,14 @@ class _SocialButtonState extends State<SocialButton>
       vsync: this,
       duration: const Duration(milliseconds: 300),
     );
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 1.15).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
-    );
-    _glowAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
-    );
+    _scaleAnimation = Tween<double>(
+      begin: 1.0,
+      end: 1.15,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+    _glowAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
   }
 
   @override
@@ -58,42 +60,41 @@ class _SocialButtonState extends State<SocialButton>
           animation: _controller,
           builder: (context, child) {
             return Transform.scale(
-              scale: _scaleAnimation.value,
-              child: Container(
-                width: 48.w,
-                height: 48.h,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12.r),
-                  boxShadow: _isHovered
-                      ? [
-                          BoxShadow(
-                            color: Theme.of(context)
-                                .primaryColor
-                                .withOpacity(0.5 * _glowAnimation.value),
-                            blurRadius: 15 * _glowAnimation.value,
-                            spreadRadius: 2 * _glowAnimation.value,
-                          ),
-                        ]
-                      : null,
-                ),
-                child: GlassContainer(
-                  padding: EdgeInsets.all(12.w),
-                  borderRadius: BorderRadius.circular(12.r),
-                  blur: 5.0,
-                  opacity: 0.1,
-                  borderWidth: 1.0,
-                  child: SvgPicture.asset(
-                    widget.icon,
-                    width: 24.w,
-                    height: 24.h,
-                    colorFilter: ColorFilter.mode(
-                      Theme.of(context).primaryColor,
-                      BlendMode.srcIn,
+                  scale: _scaleAnimation.value,
+                  child: Container(
+                    width: 48.w,
+                    height: 48.w,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12.r),
+                      boxShadow: _isHovered
+                          ? [
+                              BoxShadow(
+                                color: Theme.of(context).primaryColor
+                                    .withOpacity(0.5 * _glowAnimation.value),
+                                blurRadius: 15 * _glowAnimation.value,
+                                spreadRadius: 2 * _glowAnimation.value,
+                              ),
+                            ]
+                          : null,
+                    ),
+                    child: GlassContainer(
+                      padding: EdgeInsets.all(12.w),
+                      borderRadius: BorderRadius.circular(12.r),
+                      blur: 5.0,
+                      opacity: 0.1,
+                      borderWidth: 1.0,
+                      child: SvgPicture.asset(
+                        widget.icon,
+                        width: 24.w,
+                        height: 24.h,
+                        colorFilter: ColorFilter.mode(
+                          Theme.of(context).primaryColor,
+                          BlendMode.srcIn,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-            )
+                )
                 .animate()
                 .fadeIn(duration: const Duration(milliseconds: 500))
                 .scale(begin: const Offset(0.8, 0.8), end: const Offset(1, 1));

@@ -1,4 +1,4 @@
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+// import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -40,14 +40,15 @@ class CacheHelper {
     required final String key,
     required final String value,
   }) async {
-    const FlutterSecureStorage flutterSecureStorage = FlutterSecureStorage();
-    await flutterSecureStorage.write(key: key, value: value);
+    // const FlutterSecureStorage flutterSecureStorage = FlutterSecureStorage();
+    // await flutterSecureStorage.write(key: key, value: value);
   }
 
   /// get  Strings with Secure
   /// exampel secure token and passwords
   static Future<String> getSecuerString({required final String key}) async {
-    const FlutterSecureStorage flutterSecureStorage = FlutterSecureStorage();
-    return await flutterSecureStorage.read(key: key) ?? '';
+    // const FlutterSecureStorage flutterSecureStorage = FlutterSecureStorage();
+    // return await flutterSecureStorage.read(key: key) ?? '';
+    return '';
   }
 }

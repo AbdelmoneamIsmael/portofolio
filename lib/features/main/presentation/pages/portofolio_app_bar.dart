@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:portofolio/core/const/app_const.dart';
 import 'package:portofolio/core/layout/select_layout_screen.dart';
 import 'package:portofolio/core/themes/styles/app_text_style.dart';
 import 'package:portofolio/core/widgets/glass_container.dart';
@@ -20,7 +21,7 @@ class PortofolioAppBar extends StatelessWidget {
         final cubit = context.read<MainCubit>();
         return AnimatedContainer(
           duration: const Duration(milliseconds: 300),
-          height: 80.h + MediaQuery.of(context).viewPadding.top,
+          // height: kAppBarHeight,
           width: MediaQuery.sizeOf(context).width,
           child: GlassContainer(
             borderRadius: BorderRadius.zero,
@@ -33,8 +34,11 @@ class PortofolioAppBar extends StatelessWidget {
                   mobileBuilder: (context) {
                     return MobileAppBarViewView(cubit: cubit);
                   },
+                  webTabletBuilder: (context) =>
+                      MobileAppBarViewView(cubit: cubit),
+
                   tabletBuilder: (context) {
-                    return TabletAppBarViewView(cubit: cubit);
+                    return MobileAppBarViewView(cubit: cubit);
                   },
                   webBuilder: (context) {
                     return WebAppBarViewView(cubit: cubit);

@@ -13,6 +13,7 @@ class AboutSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return SelectLayoutSCreen(
       mobileBuilder: (context) => const _mobileAbout(),
+      webTabletBuilder: (context) => const _tabletAbout(),
       tabletBuilder: (context) => const _tabletAbout(),
       webBuilder: (context) => const _webAbout(),
     );
@@ -64,7 +65,7 @@ class _tabletAbout extends StatelessWidget {
             : LightColors.backgroundColor,
       ),
       padding: EdgeInsets.symmetric(horizontal: 80.w, vertical: 40.h),
-      child: Column(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [

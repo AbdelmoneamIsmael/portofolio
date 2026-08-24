@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart' hide DeviceType;
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:portofolio/core/const/app_const.dart';
@@ -17,8 +17,12 @@ class IntroName extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: kDeviceType == ChoosenDeviceType.tablet
+          ? MainAxisAlignment.center
+          : MainAxisAlignment.start,
+      crossAxisAlignment: kDeviceType == ChoosenDeviceType.tablet
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
       spacing: 20.sp,
       children: [
         const Spacer(),
@@ -29,9 +33,9 @@ class IntroName extends StatelessWidget {
             'hello'.tr(),
             style: AppTextStyles.bold(context).copyWith(
               fontSize: switch (kDeviceType) {
-                DeviceType.mobile => 20.sp,
-                DeviceType.tablet => 30.sp,
-                DeviceType.web => 40.sp,
+                ChoosenDeviceType.mobile => 20.sp,
+                ChoosenDeviceType.tablet => 30.sp,
+                ChoosenDeviceType.web => 40.sp,
               },
             ),
           ),
@@ -41,11 +45,14 @@ class IntroName extends StatelessWidget {
           offset: const Offset(0, 30),
           child: GradientText(
             'full_name'.tr(),
+            textAlign: kDeviceType == ChoosenDeviceType.tablet
+                ? TextAlign.center
+                : TextAlign.start,
             style: AppTextStyles.semiBold(context).copyWith(
               fontSize: switch (kDeviceType) {
-                DeviceType.mobile => 40.sp,
-                DeviceType.tablet => 60.sp,
-                DeviceType.web => 80.sp,
+                ChoosenDeviceType.mobile => 30.sp,
+                ChoosenDeviceType.tablet => 60.sp,
+                ChoosenDeviceType.web => 80.sp,
               },
             ),
             animate: true,
@@ -58,16 +65,16 @@ class IntroName extends StatelessWidget {
             'jop_title'.tr(),
             style: AppTextStyles.semiBold(context).copyWith(
               fontSize: switch (kDeviceType) {
-                DeviceType.mobile => 20.sp,
-                DeviceType.tablet => 20.sp,
-                DeviceType.web => 30.sp,
+                ChoosenDeviceType.mobile => 20.sp,
+                ChoosenDeviceType.tablet => 20.sp,
+                ChoosenDeviceType.web => 30.sp,
               },
             ),
           ),
         ),
         const SizedBox(),
         const SizedBox(),
-        if (kDeviceType != DeviceType.mobile)
+        if (kDeviceType != ChoosenDeviceType.mobile)
           AnimatedOnScroll(
             delay: const Duration(milliseconds: 800),
             offset: const Offset(0, 30),
@@ -81,7 +88,6 @@ class IntroName extends StatelessWidget {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Theme.of(context).primaryColor,
                           foregroundColor: Colors.white,
-                          padding: EdgeInsets.symmetric(vertical: 16.h),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8.r),
                           ),
@@ -93,6 +99,7 @@ class IntroName extends StatelessWidget {
                               child: SvgPicture.asset(
                                 Assets.icons.whatsapp,
                                 fit: BoxFit.scaleDown,
+                                width: 24.w,
                                 colorFilter: const ColorFilter.mode(
                                   Colors.white,
                                   BlendMode.srcIn,
@@ -100,7 +107,7 @@ class IntroName extends StatelessWidget {
                               ),
                             ),
                             SizedBox(width: 20.w),
-                            Text('get_project'.tr()),
+                            FittedBox(child: Text('get_project'.tr())),
                           ],
                         ),
                       ).animate().shimmer(
@@ -116,7 +123,6 @@ class IntroName extends StatelessWidget {
                       backgroundColor: Colors.transparent,
                       foregroundColor: Theme.of(context).primaryColor,
                       elevation: 0,
-                      padding: EdgeInsets.symmetric(vertical: 16.h),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8.r),
                         side: BorderSide(
@@ -138,9 +144,9 @@ class IntroName extends StatelessWidget {
               ],
             ),
           ),
-        if (kDeviceType != DeviceType.mobile) const SizedBox(),
-        if (kDeviceType != DeviceType.mobile) const SizedBox(),
-        if (kDeviceType != DeviceType.mobile)
+        if (kDeviceType != ChoosenDeviceType.mobile) const SizedBox(),
+        if (kDeviceType != ChoosenDeviceType.mobile) const SizedBox(),
+        if (kDeviceType != ChoosenDeviceType.mobile)
           AnimatedOnScroll(
             delay: const Duration(milliseconds: 1000),
             offset: const Offset(0, 30),
@@ -157,6 +163,75 @@ class IntroName extends StatelessWidget {
               ),
             ),
           ),
+        const Spacer(),
+      ],
+    );
+  }
+}
+
+class IntroNameWebTablet extends StatelessWidget {
+  const IntroNameWebTablet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: kDeviceType == ChoosenDeviceType.tablet
+          ? MainAxisAlignment.center
+          : MainAxisAlignment.start,
+      crossAxisAlignment: kDeviceType == ChoosenDeviceType.tablet
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
+      spacing: 20.sp,
+      children: [
+        const Spacer(),
+        AnimatedOnScroll(
+          delay: const Duration(milliseconds: 200),
+          offset: const Offset(0, 30),
+          child: Text(
+            'hello'.tr(),
+            style: AppTextStyles.bold(context).copyWith(
+              fontSize: switch (kDeviceType) {
+                ChoosenDeviceType.mobile => 20.sp,
+                ChoosenDeviceType.tablet => 30.sp,
+                ChoosenDeviceType.web => 40.sp,
+              },
+            ),
+          ),
+        ),
+        AnimatedOnScroll(
+          delay: const Duration(milliseconds: 400),
+          offset: const Offset(0, 30),
+          child: GradientText(
+            'full_name'.tr(),
+            textAlign: kDeviceType == ChoosenDeviceType.tablet
+                ? TextAlign.center
+                : TextAlign.start,
+            style: AppTextStyles.semiBold(context).copyWith(
+              fontSize: switch (kDeviceType) {
+                ChoosenDeviceType.mobile => 30.sp,
+                ChoosenDeviceType.tablet => 50.sp,
+                ChoosenDeviceType.web => 80.sp,
+              },
+            ),
+            animate: true,
+          ),
+        ),
+        AnimatedOnScroll(
+          delay: const Duration(milliseconds: 600),
+          offset: const Offset(0, 30),
+          child: Text(
+            'jop_title'.tr(),
+            style: AppTextStyles.semiBold(context).copyWith(
+              fontSize: switch (kDeviceType) {
+                ChoosenDeviceType.mobile => 20.sp,
+                ChoosenDeviceType.tablet => 20.sp,
+                ChoosenDeviceType.web => 30.sp,
+              },
+            ),
+          ),
+        ),
+        const SizedBox(),
+
         const Spacer(),
       ],
     );

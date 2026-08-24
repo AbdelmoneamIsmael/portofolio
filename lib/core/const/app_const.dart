@@ -13,7 +13,7 @@ late ApplicationModel appModel;
 const kAnimationDuration = Duration(milliseconds: 500);
 const kAnimationDelay = Duration(milliseconds: 500);
 double kAppBarHeight = 120;
-DeviceType kDeviceType = DeviceType.web;
+ChoosenDeviceType kDeviceType = ChoosenDeviceType.web;
 
 // const internalLocalError = 700; // englishFont = "Poppins";
 

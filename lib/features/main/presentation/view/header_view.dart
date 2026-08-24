@@ -45,6 +45,46 @@ class _HeaderSectionState extends State<HeaderSection> {
       tabletBuilder: (context) =>
           _TabletHeaderView(scrollOffset: _scrollOffset),
       webBuilder: (context) => _WebHeaderView(scrollOffset: _scrollOffset),
+      webTabletBuilder: (context) =>
+          _WebTabletHeaderView(scrollOffset: _scrollOffset),
+    );
+  }
+}
+
+class _WebTabletHeaderView extends StatelessWidget {
+  const _WebTabletHeaderView({super.key, required double scrollOffset})
+    : _scrollOffset = scrollOffset;
+
+  final double _scrollOffset;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: MediaQuery.sizeOf(context).height - kAppBarHeight,
+      width: MediaQuery.sizeOf(context).width,
+      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      child: Column(
+        children: [
+          SizedBox(height: 24.h),
+          Expanded(
+            flex: 3,
+            child: Transform.translate(
+              offset: Offset(0, _scrollOffset * 0.3),
+              child: SizedBox(
+                width: MediaQuery.sizeOf(context).width * 0.7,
+                child: const IntroNameWebTablet(),
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 5,
+            child: Transform.translate(
+              offset: Offset(0, -_scrollOffset * 0.2),
+              child: const DEveloperImage(),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -95,14 +135,18 @@ class _TabletHeaderView extends StatelessWidget {
     return Container(
       height: MediaQuery.sizeOf(context).height - kAppBarHeight,
       width: MediaQuery.sizeOf(context).width,
-      padding: EdgeInsets.symmetric(horizontal: 80.w),
-      child: Row(
+      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      child: Column(
         children: [
+          SizedBox(height: 24.h),
           Expanded(
-            flex: 3,
+            flex: 5,
             child: Transform.translate(
               offset: Offset(0, _scrollOffset * 0.3),
-              child: const IntroName(),
+              child: SizedBox(
+                width: MediaQuery.sizeOf(context).width * 0.7,
+                child: const IntroName(),
+              ),
             ),
           ),
           Expanded(
