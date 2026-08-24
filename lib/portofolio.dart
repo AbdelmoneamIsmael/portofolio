@@ -18,6 +18,7 @@ class Portofolio extends StatelessWidget {
         BlocProvider(create: (context) => AuthCubit()),
       ],
       child: SelectLayoutSCreen(
+        updateGlobals: true,
         webTabletBuilder: (context) => const TabletLayOut(),
         mobileBuilder: (context) => const MobileLayOut(),
         tabletBuilder: (context) => const TabletLayOut(),

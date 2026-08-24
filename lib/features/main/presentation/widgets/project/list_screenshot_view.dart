@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:portofolio/core/const/app_const.dart';
-import 'package:portofolio/core/const/enums.dart';
 import 'package:portofolio/core/layout/select_layout_screen.dart';
-import 'package:portofolio/core/themes/styles/app_text_style.dart';
 import 'package:portofolio/features/main/domain/entities/projects.dart';
 
 class ListOfSCreenShots extends StatelessWidget {
@@ -46,210 +42,167 @@ class ListOfSCreenShots extends StatelessWidget {
   }
 }
 
+class _ThumbImage extends StatelessWidget {
+  const _ThumbImage({
+    required this.path,
+    required this.isSelected,
+    required this.onTap,
+    required this.margin,
+    required this.radius,
+  });
+
+  final String path;
+  final bool isSelected;
+  final VoidCallback onTap;
+  final EdgeInsetsGeometry margin;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final primary = Theme.of(context).primaryColor;
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    final cacheSize = (140 * dpr).round().clamp(80, 320);
+
+    return GestureDetector(
+      onTap: onTap,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOut,
+          margin: margin,
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: isSelected ? primary : Colors.transparent,
+              width: 2,
+            ),
+            borderRadius: BorderRadius.circular(radius),
+            boxShadow: isSelected
+                ? [
+                    BoxShadow(
+                      color: primary.withOpacity(0.4),
+                      blurRadius: 8,
+                      spreadRadius: 1,
+                    ),
+                  ]
+                : null,
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(radius),
+            child: AnimatedScale(
+              scale: isSelected ? 1.04 : 1.0,
+              duration: const Duration(milliseconds: 220),
+              child: Image.asset(
+                path,
+                fit: BoxFit.cover,
+                cacheWidth: cacheSize,
+                cacheHeight: cacheSize,
+                filterQuality: FilterQuality.medium,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _ListOfSCreenShotsMobile extends StatelessWidget {
   const _ListOfSCreenShotsMobile({
-    super.key,
     required this.project,
     required this.selectedIndex,
     required this.onImageSelected,
   });
+
   final ProjectsEntity project;
   final int selectedIndex;
   final ValueChanged<int> onImageSelected;
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
+    return ListView.builder(
       scrollDirection: Axis.horizontal,
-      child: Row(
-        children: project.screenShots!.asMap().entries.map((entry) {
-          final index = entry.key;
-          final image = entry.value;
-          final isSelected = selectedIndex == index;
-
-          return AspectRatio(
-            aspectRatio: 1,
-            child: GestureDetector(
-              onTap: () => onImageSelected(index),
-              child: MouseRegion(
-                cursor: SystemMouseCursors.click,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 300),
-                  curve: Curves.easeInOut,
-                  margin: EdgeInsets.only(right: 8.w),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: isSelected
-                          ? Theme.of(context).primaryColor
-                          : Colors.transparent,
-                      width: 2.w,
-                    ),
-                    borderRadius: BorderRadius.circular(10.r),
-                    boxShadow: isSelected
-                        ? [
-                            BoxShadow(
-                              color: Theme.of(
-                                context,
-                              ).primaryColor.withOpacity(0.5),
-                              blurRadius: 10,
-                              spreadRadius: 2,
-                            ),
-                          ]
-                        : null,
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(10.r),
-                    child: Image.asset(image, fit: BoxFit.scaleDown)
-                        .animate(target: isSelected ? 1 : 0)
-                        .scale(
-                          begin: const Offset(1, 1),
-                          end: const Offset(1.05, 1.05),
-                        ),
-                  ),
-                ),
-              ),
-            ),
-          );
-        }).toList(),
-      ),
+      itemCount: project.screenShots!.length,
+      itemBuilder: (context, index) {
+        return AspectRatio(
+          aspectRatio: 1,
+          child: _ThumbImage(
+            path: project.screenShots![index],
+            isSelected: selectedIndex == index,
+            onTap: () => onImageSelected(index),
+            margin: EdgeInsets.only(right: 8.w),
+            radius: 10.r,
+          ),
+        );
+      },
     );
   }
 }
 
 class _ListOfSCreenShotsTablet extends StatelessWidget {
   const _ListOfSCreenShotsTablet({
-    super.key,
     required this.project,
     required this.selectedIndex,
     required this.onImageSelected,
   });
+
   final ProjectsEntity project;
   final int selectedIndex;
   final ValueChanged<int> onImageSelected;
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: project.screenShots!.asMap().entries.map((entry) {
-          final index = entry.key;
-          final image = entry.value;
-          final isSelected = selectedIndex == index;
-
-          return AspectRatio(
+    return ListView.builder(
+      itemCount: project.screenShots!.length,
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: EdgeInsets.only(bottom: 12.h),
+          child: AspectRatio(
             aspectRatio: 1,
-            child: GestureDetector(
+            child: _ThumbImage(
+              path: project.screenShots![index],
+              isSelected: selectedIndex == index,
               onTap: () => onImageSelected(index),
-              child: MouseRegion(
-                cursor: SystemMouseCursors.click,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 300),
-                  curve: Curves.easeInOut,
-                  margin: EdgeInsets.only(right: 20.w),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: isSelected
-                          ? Theme.of(context).primaryColor
-                          : Colors.transparent,
-                      width: 2.w,
-                    ),
-                    borderRadius: BorderRadius.circular(20.r),
-                    boxShadow: isSelected
-                        ? [
-                            BoxShadow(
-                              color: Theme.of(
-                                context,
-                              ).primaryColor.withOpacity(0.5),
-                              blurRadius: 10,
-                              spreadRadius: 2,
-                            ),
-                          ]
-                        : null,
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20.r),
-                    child: Image.asset(image, fit: BoxFit.scaleDown)
-                        .animate(target: isSelected ? 1 : 0)
-                        .scale(
-                          begin: const Offset(1, 1),
-                          end: const Offset(1.05, 1.05),
-                        ),
-                  ),
-                ),
-              ),
+              margin: EdgeInsets.zero,
+              radius: 16.r,
             ),
-          );
-        }).toList(),
-      ),
+          ),
+        );
+      },
     );
   }
 }
 
 class _ListOfSCreenShotsWeb extends StatelessWidget {
   const _ListOfSCreenShotsWeb({
-    super.key,
     required this.project,
     required this.selectedIndex,
     required this.onImageSelected,
   });
+
   final ProjectsEntity project;
   final int selectedIndex;
   final ValueChanged<int> onImageSelected;
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: project.screenShots!.asMap().entries.map((entry) {
-          final index = entry.key;
-          final image = entry.value;
-          final isSelected = selectedIndex == index;
-
-          return AspectRatio(
+    return ListView.builder(
+      itemCount: project.screenShots!.length,
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: EdgeInsets.only(bottom: 12.h),
+          child: AspectRatio(
             aspectRatio: 1,
-            child: GestureDetector(
+            child: _ThumbImage(
+              path: project.screenShots![index],
+              isSelected: selectedIndex == index,
               onTap: () => onImageSelected(index),
-              child: MouseRegion(
-                cursor: SystemMouseCursors.click,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 300),
-                  curve: Curves.easeInOut,
-                  margin: EdgeInsets.only(right: 20.w),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: isSelected
-                          ? Theme.of(context).primaryColor
-                          : Colors.transparent,
-                      width: 2.w,
-                    ),
-                    borderRadius: BorderRadius.circular(20.r),
-                    boxShadow: isSelected
-                        ? [
-                            BoxShadow(
-                              color: Theme.of(
-                                context,
-                              ).primaryColor.withOpacity(0.5),
-                              blurRadius: 10,
-                              spreadRadius: 2,
-                            ),
-                          ]
-                        : null,
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20.r),
-                    child: Image.asset(image, fit: BoxFit.scaleDown)
-                        .animate(target: isSelected ? 1 : 0)
-                        .scale(
-                          begin: const Offset(1, 1),
-                          end: const Offset(1.05, 1.05),
-                        ),
-                  ),
-                ),
-              ),
+              margin: EdgeInsets.zero,
+              radius: 16.r,
             ),
-          );
-        }).toList(),
-      ),
+          ),
+        );
+      },
     );
   }
 }

@@ -15,6 +15,7 @@ class GlassContainer extends StatelessWidget {
     this.borderWidth = 1.0,
     this.width,
     this.height,
+    this.enableBlur = false,
   });
 
   final Widget child;
@@ -26,6 +27,7 @@ class GlassContainer extends StatelessWidget {
   final double borderWidth;
   final double? width;
   final double? height;
+  final bool enableBlur;
 
   @override
   Widget build(BuildContext context) {
@@ -40,12 +42,27 @@ class GlassContainer extends StatelessWidget {
         ? DarkColors.glassShadowDark
         : LightColors.glassShadowLight;
 
+    final radius = borderRadius ?? BorderRadius.circular(20.r);
+
+    final content = Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        color: glassBackground.withOpacity(opacity.clamp(0.08, 1.0)),
+        borderRadius: radius,
+        border: Border.all(
+          color: glassBorder,
+          width: borderWidth,
+        ),
+      ),
+      child: child,
+    );
+
     return Container(
       width: width,
       height: height,
       margin: margin,
       decoration: BoxDecoration(
-        borderRadius: borderRadius ?? BorderRadius.circular(20.r),
+        borderRadius: radius,
         boxShadow: [
           BoxShadow(
             color: glassShadow,
@@ -56,24 +73,14 @@ class GlassContainer extends StatelessWidget {
         ],
       ),
       child: ClipRRect(
-        borderRadius: borderRadius ?? BorderRadius.circular(20.r),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-          child: Container(
-            padding: padding,
-            decoration: BoxDecoration(
-              color: glassBackground.withOpacity(opacity),
-              borderRadius: borderRadius ?? BorderRadius.circular(20.r),
-              border: Border.all(
-                color: glassBorder,
-                width: borderWidth,
-              ),
-            ),
-            child: child,
-          ),
-        ),
+        borderRadius: radius,
+        child: enableBlur && blur > 0
+            ? BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+                child: content,
+              )
+            : content,
       ),
     );
   }
 }
-

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:portofolio/core/const/app_const.dart';
 import 'package:portofolio/core/layout/select_layout_screen.dart';
 import 'package:portofolio/core/themes/styles/app_text_style.dart';
 import 'package:portofolio/core/widgets/glass_container.dart';
@@ -17,16 +16,22 @@ class PortofolioAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<MainCubit, MainState>(
+      buildWhen: (previous, current) => current.maybeWhen(
+        scrolled: (_) => true,
+        activeSectionChanged: (_) => true,
+        orElse: () => false,
+      ),
       builder: (context, state) {
         final cubit = context.read<MainCubit>();
+        final isScrolled = cubit.isScrolled;
         return AnimatedContainer(
           duration: const Duration(milliseconds: 300),
-          // height: kAppBarHeight,
           width: MediaQuery.sizeOf(context).width,
           child: GlassContainer(
             borderRadius: BorderRadius.zero,
-            blur: cubit.isScrolled ? 15.0 : 5.0,
-            opacity: cubit.isScrolled ? 0.2 : 0.1,
+            enableBlur: isScrolled,
+            blur: isScrolled ? 8.0 : 0,
+            opacity: isScrolled ? 0.2 : 0.05,
             child: Column(
               children: [
                 SizedBox(height: MediaQuery.of(context).viewPadding.top),
@@ -36,7 +41,6 @@ class PortofolioAppBar extends StatelessWidget {
                   },
                   webTabletBuilder: (context) =>
                       MobileAppBarViewView(cubit: cubit),
-
                   tabletBuilder: (context) {
                     return MobileAppBarViewView(cubit: cubit);
                   },

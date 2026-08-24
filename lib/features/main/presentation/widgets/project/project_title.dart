@@ -16,22 +16,28 @@ class ProjectWidgetTitle extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(10.r),
-          child: Image.asset(
-            project.image!,
-            width: switch (kDeviceType) {
+        Builder(
+          builder: (context) {
+            final size = switch (kDeviceType) {
               ChoosenDeviceType.mobile => 40.w,
               ChoosenDeviceType.tablet => 40.w,
               ChoosenDeviceType.web => 60.w,
-            },
-            height: switch (kDeviceType) {
-              ChoosenDeviceType.mobile => 40.w,
-              ChoosenDeviceType.tablet => 40.w,
-              ChoosenDeviceType.web => 60.w,
-            },
-            fit: BoxFit.cover,
-          ),
+            };
+            final cache =
+                (size * MediaQuery.devicePixelRatioOf(context)).round();
+            return ClipRRect(
+              borderRadius: BorderRadius.circular(10.r),
+              child: Image.asset(
+                project.image!,
+                width: size,
+                height: size,
+                fit: BoxFit.cover,
+                cacheWidth: cache,
+                cacheHeight: cache,
+                filterQuality: FilterQuality.medium,
+              ),
+            );
+          },
         ),
         SizedBox(width: 20.w),
         Expanded(

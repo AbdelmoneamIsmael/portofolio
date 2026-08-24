@@ -5,57 +5,61 @@ import 'package:portofolio/core/layout/select_layout_screen.dart';
 import 'package:portofolio/features/main/presentation/view/intro_name.dart';
 import 'package:portofolio/features/main/presentation/widgets/developer_image.dart';
 
-class HeaderSection extends StatefulWidget {
+class HeaderSection extends StatelessWidget {
   const HeaderSection({super.key, this.scrollController});
 
   final ScrollController? scrollController;
 
   @override
-  State<HeaderSection> createState() => _HeaderSectionState();
-}
-
-class _HeaderSectionState extends State<HeaderSection> {
-  double _scrollOffset = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    widget.scrollController?.addListener(_onScroll);
-  }
-
-  @override
-  void dispose() {
-    widget.scrollController?.removeListener(_onScroll);
-    super.dispose();
-  }
-
-  void _onScroll() {
-    if (widget.scrollController != null) {
-      setState(() {
-        _scrollOffset = widget.scrollController!.position.pixels;
-      });
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
     return SelectLayoutSCreen(
       mobileBuilder: (context) =>
-          _MobileHeaderView(scrollOffset: _scrollOffset),
+          _MobileHeaderView(scrollController: scrollController),
       tabletBuilder: (context) =>
-          _TabletHeaderView(scrollOffset: _scrollOffset),
-      webBuilder: (context) => _WebHeaderView(scrollOffset: _scrollOffset),
+          _TabletHeaderView(scrollController: scrollController),
+      webBuilder: (context) =>
+          _WebHeaderView(scrollController: scrollController),
       webTabletBuilder: (context) =>
-          _WebTabletHeaderView(scrollOffset: _scrollOffset),
+          _WebTabletHeaderView(scrollController: scrollController),
+    );
+  }
+}
+
+class _ParallaxLayer extends StatelessWidget {
+  const _ParallaxLayer({
+    required this.scrollController,
+    required this.factor,
+    required this.child,
+  });
+
+  final ScrollController? scrollController;
+  final double factor;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = scrollController;
+    if (controller == null) return child;
+
+    return ListenableBuilder(
+      listenable: controller,
+      child: child,
+      builder: (context, child) {
+        final offset =
+            controller.hasClients ? controller.offset * factor : 0.0;
+        return Transform.translate(
+          offset: Offset(0, offset),
+          child: child,
+        );
+      },
     );
   }
 }
 
 class _WebTabletHeaderView extends StatelessWidget {
-  const _WebTabletHeaderView({super.key, required double scrollOffset})
-    : _scrollOffset = scrollOffset;
+  const _WebTabletHeaderView({required this.scrollController});
 
-  final double _scrollOffset;
+  final ScrollController? scrollController;
 
   @override
   Widget build(BuildContext context) {
@@ -68,8 +72,9 @@ class _WebTabletHeaderView extends StatelessWidget {
           SizedBox(height: 24.h),
           Expanded(
             flex: 3,
-            child: Transform.translate(
-              offset: Offset(0, _scrollOffset * 0.3),
+            child: _ParallaxLayer(
+              scrollController: scrollController,
+              factor: 0.3,
               child: SizedBox(
                 width: MediaQuery.sizeOf(context).width * 0.7,
                 child: const IntroNameWebTablet(),
@@ -78,8 +83,9 @@ class _WebTabletHeaderView extends StatelessWidget {
           ),
           Expanded(
             flex: 5,
-            child: Transform.translate(
-              offset: Offset(0, -_scrollOffset * 0.2),
+            child: _ParallaxLayer(
+              scrollController: scrollController,
+              factor: -0.2,
               child: const DEveloperImage(),
             ),
           ),
@@ -90,10 +96,9 @@ class _WebTabletHeaderView extends StatelessWidget {
 }
 
 class _MobileHeaderView extends StatelessWidget {
-  const _MobileHeaderView({super.key, required double scrollOffset})
-    : _scrollOffset = scrollOffset;
+  const _MobileHeaderView({required this.scrollController});
 
-  final double _scrollOffset;
+  final ScrollController? scrollController;
 
   @override
   Widget build(BuildContext context) {
@@ -106,15 +111,17 @@ class _MobileHeaderView extends StatelessWidget {
           SizedBox(height: 24.h),
           Expanded(
             flex: 5,
-            child: Transform.translate(
-              offset: Offset(0, _scrollOffset * 0.3),
+            child: _ParallaxLayer(
+              scrollController: scrollController,
+              factor: 0.3,
               child: const IntroName(),
             ),
           ),
           Expanded(
             flex: 5,
-            child: Transform.translate(
-              offset: Offset(0, -_scrollOffset * 0.2),
+            child: _ParallaxLayer(
+              scrollController: scrollController,
+              factor: -0.2,
               child: const DEveloperImage(),
             ),
           ),
@@ -125,10 +132,9 @@ class _MobileHeaderView extends StatelessWidget {
 }
 
 class _TabletHeaderView extends StatelessWidget {
-  const _TabletHeaderView({super.key, required double scrollOffset})
-    : _scrollOffset = scrollOffset;
+  const _TabletHeaderView({required this.scrollController});
 
-  final double _scrollOffset;
+  final ScrollController? scrollController;
 
   @override
   Widget build(BuildContext context) {
@@ -141,8 +147,9 @@ class _TabletHeaderView extends StatelessWidget {
           SizedBox(height: 24.h),
           Expanded(
             flex: 5,
-            child: Transform.translate(
-              offset: Offset(0, _scrollOffset * 0.3),
+            child: _ParallaxLayer(
+              scrollController: scrollController,
+              factor: 0.3,
               child: SizedBox(
                 width: MediaQuery.sizeOf(context).width * 0.7,
                 child: const IntroName(),
@@ -151,8 +158,9 @@ class _TabletHeaderView extends StatelessWidget {
           ),
           Expanded(
             flex: 5,
-            child: Transform.translate(
-              offset: Offset(0, -_scrollOffset * 0.2),
+            child: _ParallaxLayer(
+              scrollController: scrollController,
+              factor: -0.2,
               child: const DEveloperImage(),
             ),
           ),
@@ -163,10 +171,9 @@ class _TabletHeaderView extends StatelessWidget {
 }
 
 class _WebHeaderView extends StatelessWidget {
-  const _WebHeaderView({super.key, required double scrollOffset})
-    : _scrollOffset = scrollOffset;
+  const _WebHeaderView({required this.scrollController});
 
-  final double _scrollOffset;
+  final ScrollController? scrollController;
 
   @override
   Widget build(BuildContext context) {
@@ -178,15 +185,17 @@ class _WebHeaderView extends StatelessWidget {
         children: [
           Expanded(
             flex: 3,
-            child: Transform.translate(
-              offset: Offset(0, _scrollOffset * 0.3),
+            child: _ParallaxLayer(
+              scrollController: scrollController,
+              factor: 0.3,
               child: const IntroName(),
             ),
           ),
           Expanded(
             flex: 5,
-            child: Transform.translate(
-              offset: Offset(0, -_scrollOffset * 0.2),
+            child: _ParallaxLayer(
+              scrollController: scrollController,
+              factor: -0.2,
               child: const DEveloperImage(),
             ),
           ),

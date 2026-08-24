@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:portofolio/core/themes/colors/colors.dart';
 
@@ -32,7 +31,7 @@ class _GradientButtonState extends State<GradientButton>
     );
     _scaleAnimation = Tween<double>(
       begin: 1.0,
-      end: 0.95,
+      end: 0.97,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
@@ -57,60 +56,56 @@ class _GradientButtonState extends State<GradientButton>
       },
       child: AnimatedBuilder(
         animation: _scaleAnimation,
+        child: ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.transparent,
+            shadowColor: Colors.transparent,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8.r),
+            ),
+          ),
+          onPressed: widget.onPressed,
+          child: Center(
+            child: Text(
+              widget.text,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
         builder: (context, child) {
           return Transform.scale(
             scale: _scaleAnimation.value,
-            child:
-                Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: isDark
-                          ? [DarkColors.buttonColor, DarkColors.redColor]
-                          : [LightColors.buttonColor, LightColors.redColor],
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                    ),
-                    borderRadius: BorderRadius.circular(8.r),
-                    boxShadow: _isHovered
-                        ? [
-                            BoxShadow(
-                              color:
-                                  (isDark
-                                          ? DarkColors.buttonColor
-                                          : LightColors.buttonColor)
-                                      .withOpacity(0.5),
-                              blurRadius: 20,
-                              spreadRadius: 2,
-                              offset: const Offset(0, 5),
-                            ),
-                          ]
-                        : null,
-                  ),
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.transparent,
-                      shadowColor: Colors.transparent,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                    ),
-                    onPressed: widget.onPressed,
-                    child: Center(
-                      child: Text(
-                        widget.text,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                ).animate().shimmer(
-                  delay: const Duration(milliseconds: 500),
-                  duration: const Duration(milliseconds: 1500),
-                  color: Colors.white.withOpacity(0.3),
+            alignment: Alignment.center,
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: isDark
+                      ? [DarkColors.buttonColor, DarkColors.redColor]
+                      : [LightColors.buttonColor, LightColors.redColor],
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
                 ),
+                borderRadius: BorderRadius.circular(8.r),
+                boxShadow: _isHovered
+                    ? [
+                        BoxShadow(
+                          color: (isDark
+                                  ? DarkColors.buttonColor
+                                  : LightColors.buttonColor)
+                              .withOpacity(0.45),
+                          blurRadius: 16,
+                          spreadRadius: 1,
+                          offset: const Offset(0, 4),
+                        ),
+                      ]
+                    : null,
+              ),
+              child: child,
+            ),
           );
         },
       ),
